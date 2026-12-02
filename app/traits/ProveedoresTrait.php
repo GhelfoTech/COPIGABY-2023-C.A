@@ -20,6 +20,12 @@ trait ProveedoresTrait
             return ['status' => 'error', 'message' => 'Todos los campos obligatorios del proveedor deben ser completados'];
         }
 
+        // Razón social: alfanumérica (letras, números y espacios)
+        $razonSocial = trim((string) $datos['razon_social']);
+        if (preg_match('/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\s]+$/', $razonSocial) !== 1) {
+            return ['status' => 'error', 'message' => 'La razón social admite solo letras, números y espacios'];
+        }
+
         // Unicidad estricta del RIF
         $idProveedor = isset($datos['codigo_proveedor_actual']) ? (int) $datos['codigo_proveedor_actual'] : null;
         if ($this->rifProveedorDuplicado(trim((string) $datos['rif_proveedor']), $idProveedor)) {

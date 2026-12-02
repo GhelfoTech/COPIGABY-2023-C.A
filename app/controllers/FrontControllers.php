@@ -23,9 +23,8 @@
         private $url;
 
         public function __construct() {
-           //ver si funcionan los comit
-            // Si existe y no está vacía una request con el nombre de url
 
+            // Si existe y no está vacía una request con el nombre de url
             if (isset($_REQUEST["url"])) {
 
                 //se asigna el valor de la request a la variable url
@@ -42,11 +41,10 @@
 
             } else {
 
-                //si no existe la request se asigna el valor conocido por defecto a la variable url
-
-                echo "Error 404: la url no existe";
-
-                die("<script>location='?url=login'</script>");
+                //si no existe la request, se envía directo al login SIN imprimir
+                //ningún mensaje de error (antes se veía el "Error 404" un instante)
+                header("Location: ?url=login");
+                exit();
             }
         }
 

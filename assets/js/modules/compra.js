@@ -1,14 +1,12 @@
-/**
- * Módulo de gestión de compras a proveedores.
- */
+
 (function (window, document, $) {
   'use strict';
 
   $(function () {
     const ReglasCompra = {
       factura: {
-        regex: /^[A-Za-z0-9\-\#\/]{1,25}$/,
-        errorMsg: 'El número de factura solo permite caracteres alfanuméricos, guiones y barras (1 a 25 caracteres).'
+        regex: /^[A-Za-z0-9\-\#\/]{3,15}$/,
+        errorMsg: 'El número de factura solo permite caracteres alfanuméricos, guiones y barras (3 a 15 caracteres).'
       },
       fecha: {
         regex: /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,
@@ -85,12 +83,12 @@
     }
 
     $btnOpenModal.on('click', toggleModal);
-    $(document).on('click', '[data-js-action="toggleModal"]', toggleModal);
-    $(document).on('click', '[data-js-action="openProveedorModal"]', openProveedorModal);
-    $(document).on('click', '[data-js-action="closeProveedorModal"]', closeProveedorModal);
-    $(document).on('click', '[data-js-action="openProductoModal"]', openProductoModal);
-    $(document).on('click', '[data-js-action="closeProductoModal"]', closeProductoModal);
-    $(document).on('click', '[data-js-action="closeDetalleModal"]', closeDetalleModal);
+    $modalCompra.on('click', '[data-js-action="toggleModal"]', toggleModal);
+    $modalCompra.on('click', '[data-js-action="openProveedorModal"]', openProveedorModal);
+    $modalProveedor.on('click', '[data-js-action="closeProveedorModal"]', closeProveedorModal);
+    $modalCompra.on('click', '[data-js-action="openProductoModal"]', openProductoModal);
+    $modalProducto.on('click', '[data-js-action="closeProductoModal"]', closeProductoModal);
+    $modalDetalle.on('click', '[data-js-action="closeDetalleModal"]', closeDetalleModal);
 
     // Registro rápido de producto desde modal de compra
     $('#formProductoCompra').on('submit', function (e) {

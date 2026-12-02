@@ -19,7 +19,9 @@
     cedula: 'La cédula debe tener entre 6 y 9 dígitos. Ejemplo: 12345678.',
     telefono: 'El teléfono debe contener 11 dígitos en total.',
     decimal: 'Introduce un número con hasta dos decimales y usa punto. Ejemplo: 125.50.',
-    correo: 'Escribe un correo válido que termine en .com. Ejemplo: ventas@empresa.com.'
+    correo: 'Escribe un correo válido que termine en .com. Ejemplo: ventas@empresa.com.',
+    factura: 'El número de factura debe tener entre 3 y 12 dígitos, solo números. Ejemplo: 00123.',
+    alfanumerico: 'Este campo admite solo letras, números y espacios. Ejemplo: Papelería CopiGaby 2023.'
   };
   const PREFIJOS_TELEFONO = ['0426', '0416', '0424', '0414', '0412', '0422'];
 
@@ -306,11 +308,17 @@
     if (nombre === 'correo' || campo.type === 'email') return 'correo';
 
     if (nombre === 'nombre_usuario' || nombre === 'nuevo_nombre') return 'texto';
+
+    // La razón social del proveedor permite alfanumérico (igual que el backend).
+    if (nombre === 'razon_social') return 'alfanumerico';
+
+    // Número de factura: su propia regla de 3 a 12 dígitos.
+    if (nombre === 'numero_factura_proveedor') return 'factura';
+
     if ([
-      'nombre_empresa', 'razon_social', 'nombre_categoria', 'nombre_producto',
+      'nombre_empresa', 'nombre_categoria', 'nombre_producto',
       'nombre_servicio', 'nombre_metodo', 'nombre_moneda', 'nombre_rol',
-      'abreviatura', 'simbolo', 'direccion', 'descripcion', 'logo',
-      'numero_factura_proveedor'
+      'abreviatura', 'simbolo', 'direccion', 'descripcion', 'logo'
     ].includes(nombre)) return 'texto';
 
     if (campo.tagName === 'TEXTAREA' || campo.type === 'text' || campo.type === 'search' || campo.type === 'tel') {
@@ -339,6 +347,11 @@
     }
 
     if (nombre === 'cedula_cliente' && !PATRONES.cedula.test(valor)) return MENSAJES.cedula;
+
+    // Número de factura: entre 3 y 12 dígitos, solo números (igual que el backend).
+    if (nombre === 'numero_factura_proveedor' && !PATRONES.factura.test(valor)) {
+      return MENSAJES.factura;
+    }
 
     if (nombre === 'correo' || campo.type === 'email') {
       if (!PATRONES.correo.test(valor) || !/\.com$/i.test(valor)) return MENSAJES.correo;

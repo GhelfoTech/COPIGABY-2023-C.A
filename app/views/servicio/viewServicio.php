@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/dist.css">
   <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=2">
   <link rel="stylesheet" href="assets/css/dashboard.css">
 </head>
 <body class="font-['Nunito'] bg-[#f0f2f7] text-[#1f2937] min-h-screen flex">
@@ -88,7 +89,7 @@
                    <input type="search" id="buscarProductoServicio_register" aria-label="Buscar producto o insumo por nombre" placeholder="Escriba el nombre del producto / insumo" class="w-full px-2 py-1.5 bg-gray-50 border border-gray-200 rounded-lg focus:border-orange outline-none text-xs">
                  </div>
                <select id="selProducto_register" class="hidden">
-                 <option value="">Seleccione un producto / insumo…</option>
+                 <option value="">Seleccione un producto / insumo”¦</option>
                  <?php foreach ($productos as $p): ?>
                    <option value="<?= $p['codigo_producto'] ?>" data-nombre="<?= htmlspecialchars($p['nombre_producto']) ?>" data-stock="<?= (int)($p['stock_actual'] ?? 0) ?>">
                      <?= htmlspecialchars($p['nombre_producto']) ?> (Stock: <?= (int)($p['stock_actual'] ?? 0) ?>)
@@ -150,7 +151,7 @@
                    <input type="search" id="buscarProductoServicio_edit" aria-label="Buscar producto o insumo por nombre" placeholder="Escriba el nombre del producto / insumo" class="w-full px-2 py-1.5 bg-gray-50 border border-gray-200 rounded-lg focus:border-orange outline-none text-xs">
                  </div>
                <select id="selProducto_edit" class="hidden">
-                 <option value="">Seleccione un producto / insumo…</option>
+                 <option value="">Seleccione un producto / insumo”¦</option>
                  <?php foreach ($productos as $p): ?>
                    <option value="<?= $p['codigo_producto'] ?>" data-nombre="<?= htmlspecialchars($p['nombre_producto']) ?>" data-stock="<?= (int)($p['stock_actual'] ?? 0) ?>">
                      <?= htmlspecialchars($p['nombre_producto']) ?> (Stock: <?= (int)($p['stock_actual'] ?? 0) ?>)

@@ -43,7 +43,9 @@
     if (!currentAside || !incomingAside) return false;
 
     var oldNodes = Array.from(document.body.children).filter(function (element) {
-      return element !== currentAside && !(element.tagName === 'SCRIPT' && element.dataset.copigabyNavigationScript === '1');
+      return element !== currentAside
+        && !(element.tagName === 'SCRIPT' && element.dataset.copigabyNavigationScript === '1')
+        && element.id !== 'cgSidebarBackdrop'; // conservar el overlay del menú móvil
     });
     oldNodes.forEach(destroyDataTables);
     oldNodes.forEach(function (element) { element.remove(); });

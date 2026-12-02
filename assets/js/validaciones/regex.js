@@ -20,6 +20,12 @@
     // Importes y porcentajes: punto decimal y hasta dos cifras decimales.
     decimal: /^[0-9]+(?:\.[0-9]{1,2})?$/,
 
+    // Número de factura de compra: entre 3 y 12 dígitos, solo números.
+    factura: /^[0-9]{3,12}$/,
+
+    // Razón social y nombres de empresas: alfanumérico (letras, números y espacios).
+    alfanumerico: /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\s]+$/,
+
     // Formato general de correo; los módulos actuales además exigen terminación .com.
     correo: /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
   });

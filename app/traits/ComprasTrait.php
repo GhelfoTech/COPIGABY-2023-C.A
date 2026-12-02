@@ -28,6 +28,12 @@ trait ComprasTrait
             return ['status' => 'error', 'message' => 'La fecha de compra no puede ser futura'];
         }
 
+        // Número de factura: entre 3 y 12 dígitos, solo números (si se envía)
+        $factura = trim((string) ($datos['numero_factura_proveedor'] ?? ''));
+        if ($factura !== '' && preg_match('/^[0-9]{3,12}$/', $factura) !== 1) {
+            return ['status' => 'error', 'message' => 'El número de factura debe tener entre 3 y 12 dígitos, solo números'];
+        }
+
         if (!empty($items)) {
             foreach ($items as $index => $item) {
                 $linea    = (int) $index + 1;

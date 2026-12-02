@@ -40,8 +40,11 @@ function navIconClass(bool $active): string {
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="assets/js/alerts.js?v=<?= filemtime(__DIR__ . '/../../../assets/js/alerts.js') ?>"></script>
+<!-- Overlay para cerrar el sidebar en móvil -->
+<div class="cg-sidebar-backdrop" id="cgSidebarBackdrop"></div>
+
 <aside class="sidebar-scroll fixed inset-y-0 left-0 z-[100] flex w-64 min-h-screen shrink-0 flex-col overflow-y-auto bg-slate-900 shadow-2xl"<?php if (is_array($systemFlash)): ?> data-system-flash-status="<?= htmlspecialchars((string) ($systemFlash['status'] ?? 'error'), ENT_QUOTES, 'UTF-8') ?>" data-system-flash-message="<?= htmlspecialchars((string) ($systemFlash['message'] ?? 'No se pudo completar la operación.'), ENT_QUOTES, 'UTF-8') ?>"<?php endif; ?>>
-  <header class="border-b border-white/10 px-5 py-6">
+  <header class=" border-b border-white/10 px-5 py-6">
     <div class="flex items-center gap-3">
       <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full">
         <img src="assets/img/logo.jpeg" alt="Logo CopiGaby" class="h-full w-full rounded-full object-cover">
@@ -176,6 +179,7 @@ function navIconClass(bool $active): string {
 </aside>
 
 
+<script src="assets/js/responsive.js?v=<?= filemtime(__DIR__ . '/../../../assets/js/responsive.js') ?>"></script>
 <script src="assets/js/ajax.js?v=<?= filemtime(__DIR__ . '/../../../assets/js/ajax.js') ?>"></script>
 <script src="assets/js/ajax-navigation.js?v=<?= filemtime(__DIR__ . '/../../../assets/js/ajax-navigation.js') ?>"></script>
 <script src="assets/js/modules/layout.js?v=<?= filemtime(__DIR__ . '/../../../assets/js/modules/layout.js') ?>"></script>

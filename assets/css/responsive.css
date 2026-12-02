@@ -1,0 +1,216 @@
+/* ============================================================
+   responsive.css — Estilos responsive GLOBALES de CopiGaby
+   Se carga en TODAS las vistas (después de theme.css) y ajusta
+   el sistema en móviles y tablets sin tocar cada módulo:
+     - Sidebar (menú lateral): colapsable con botón hamburguesa
+     - Header superior: padding y texto reducidos
+     - Contenido principal: márgenes fluidos, sin ml-[260px] fijo
+     - DataTables: scroll horizontal + filtros apilados
+     - Modales y formularios: ancho completo en pantallas pequeñas
+     - Imágenes: nunca se salen de su contenedor
+   ============================================================ */
+
+/* ---------- 0) Base responsive ---------- */
+img, svg, video, canvas {
+    max-width: 100%;        /* ninguna imagen se sale de su caja */
+    height: auto;
+}
+
+/* ---------- 1) Botón hamburguesa (NEGRO, visible en móvil) ---------- */
+.cg-sidebar-toggle {
+    display: none !important;            /* en desktop no se ve */
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 10px;
+    background: #111827 !important;      /* NEGRO */
+    color: #ffffff !important;           /* rayas blancas */
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    transition: background .2s;
+}
+.cg-sidebar-toggle:hover  { background: #374151 !important; }
+.cg-sidebar-toggle:active { background: #000000 !important; }
+.cg-sidebar-toggle svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: #ffffff !important;          /* fuerza las rayas blancas */
+}
+
+/* En móvil SÍ se muestra (con !important para ganarle a Tailwind) */
+@media (max-width: 1023px) {
+    .cg-sidebar-toggle { display: flex !important; }
+}
+
+/* Overlay oscuro detrás del sidebar en móvil */
+.cg-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;                         /* sidebar usa z-100 */
+    background: rgba(17, 24, 39, .55);
+    opacity: 0;
+    transition: opacity .25s;
+}
+.cg-sidebar-backdrop.visible { display: block; opacity: 1; }
+
+/* Evita scroll del body cuando el sidebar móvil está abierto */
+body.cg-sidebar-open { overflow: hidden; }
+
+/* ---------- 2) Tablet y móvil (menos de 1024px) ---------- */
+@media (max-width: 1023px) {
+
+    /* El sidebar se oculta por defecto y se desliza desde la izquierda */
+    aside.sidebar-scroll {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+        width: 264px !important;
+        box-shadow: 0 0 40px rgba(0,0,0,.4);
+    }
+    body.cg-sidebar-open aside.sidebar-scroll { transform: translateX(0); }
+
+    /* El contenido deja de tener margen fijo por el sidebar */
+    .cg-main-content,
+    [class*="ml-[260px]"] {
+        margin-left: 0 !important;
+    }
+
+    /* (El botón hamburguesa se muestra por su propia regla global) */
+
+    /* Header superior más compacto */
+    header.h-16, header.h-32, header.h-48 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        height: auto !important;
+        min-height: 56px;
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+    /* El saludo "BIENVENIDO, X" se acorta para no romper la fila */
+    header span.text-xs { font-size: .65rem !important; }
+
+    /* Contenido principal: menos padding */
+    main.p-8 { padding: 1.25rem !important; }
+
+    /* Títulos de página más pequeños */
+    main h1 { font-size: 1.25rem !important; }
+    main h2 { font-size: 1.1rem  !important; }
+
+    /* Fila título + botón "AÑADIR": se apilan */
+    main > div.flex.justify-between {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: .75rem;
+    }
+    main > div.flex.justify-between > button { width: 100%; justify-content: center; }
+}
+
+/* ---------- 3) Móvil (menos de 640px) ---------- */
+@media (max-width: 639px) {
+
+    /* Menos aire en el sidebar */
+    aside.sidebar-scroll header { padding: 1rem; }
+    aside.sidebar-scroll nav a,
+    aside.sidebar-scroll .dropdown-toggle { padding: .65rem 1rem; }
+
+    main.p-8 { padding: 1rem !important; }
+    main h1 { font-size: 1.1rem !important; }
+
+    /* Botones grandes a ancho completo para toque fácil */
+    main .bg-gradient-to-r.from-orange { width: 100%; justify-content: center; }
+
+    /* Tablas de permisos/resumen apiladas */
+    .grid.lg\:grid-cols-2, .grid.md\:grid-cols-2, .grid.md\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Modales: que quepan en pantallas pequeñas */
+    .fixed.inset-0 .relative.w-full { max-width: 100% !important; margin: 1rem; }
+}
+
+/* ---------- 3b) Dashboard: cajas flotantes de indicadores ---------- */
+
+/* Productos / Servicios / Usuarios / Ingresos: la grilla de 4 columnas
+   se adapta a la pantalla porque dist.css no trae los breakpoints */
+#dashboardIndicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;  /* 2x2 en tablet */
+}
+
+@media (max-width: 639px) {
+    #dashboardIndicadores { grid-template-columns: 1fr !important; } /* 1 por fila en móvil */
+}
+
+@media (min-width: 1400px) {
+    #dashboardIndicadores { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+
+/* Cajas: más aire en móvil y número más pequeño para que no desborde */
+@media (max-width: 1023px) {
+    #dashboardIndicadores > div { padding: 1.1rem !important; }
+    #dashboardIndicadores h2 { font-size: 1.4rem !important; }
+}
+
+/* La sección de tasa del día ya usa grid-cols-1/md:grid-cols-2,
+   la forzamos igual porque los breakpoints no están en dist.css */
+#dashboardTasa { grid-template-columns: 1fr !important; }
+@media (min-width: 768px) {
+    #dashboardTasa { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* Accesos rápidos: 2 columnas en tablet, 4 en pantalla grande */
+@media (min-width: 640px) and (max-width: 1279px) {
+    #dashboardIndicadores ~ section .grid.sm\:grid-cols-2.xl\:grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* ---------- 4) DataTables responsive global ---------- */
+
+/* El wrapper de DataTables puede desplazarse horizontalmente en
+   pantallas angostas (evita romper el layout con columnas anchas) */
+.dataTables_wrapper { max-width: 100%; }
+
+.dataTables_wrapper .dataTables_scroll,
+.dataTables_wrapper .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Controles (buscar / registros) apilados y a ancho completo en móvil */
+@media (max-width: 767px) {
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_length {
+        float: none !important;
+        text-align: left !important;
+        padding: 12px 14px 4px;
+    }
+    .dataTables_wrapper .dataTables_filter input[type="search"] {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+    }
+    .dataTables_wrapper .dataTables_length select { width: 100% !important; margin-left: 0 !important; }
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+        float: none !important;
+        text-align: center !important;
+        padding: 10px 8px;
+    }
+    /* Celdas menos cargadas */
+    .dataTables_wrapper table.dataTable td,
+    .dataTables_wrapper table.dataTable th { padding: 10px 12px !important; }
+}
+
+/* Modo "responsive" del plugin DataTables (columnas colapsables) */
+table.dataTable.dtr-inline.collapsed > tbody > tr > td:first-child::before,
+table.dataTable.dtr-inline.collapsed > tbody > tr > th:first-child::before {
+    background-color: #f5a623;             /* naranja del tema */
+}
+
+/* ---------- 5) Pantallas muy grandes: contenido centrado ---------- */
+@media (min-width: 1600px) {
+    .cg-main-content > main { max-width: 1500px; margin: 0 auto; }
+}

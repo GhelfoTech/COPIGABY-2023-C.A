@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/dist.css">
   <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=2">
   <link rel="stylesheet" href="assets/css/dashboard.css">
 </head>
 <body class="font-['Nunito'] bg-[#f0f2f7] text-[#1f2937] min-h-screen flex">
@@ -15,7 +16,7 @@
   <?php include 'app/views/layouts/viewMenuLateral.php'; ?>
 
   <div class="ml-[260px] flex-1 flex flex-col min-h-screen">
-    <header class="h-16 bg-white border-b-2 border-orange flex items-center justify-between px-8 sticky top-0 z-50 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
+    <header class="h-16 md:h-32 lg:h-48 bg-white border-b-2 border-orange flex items-center justify-between px-8 sticky top-0 z-50 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
       <h2 class="text-navy-dark font-extrabold text-xl uppercase tracking-tighter">Gestión de Compras</h2>
       <div class="flex items-center">
         <?php include 'app/views/layouts/viewUsuarioHeader.php'; ?>
@@ -85,7 +86,7 @@
           </div>
           <div>
             <label class="block text-xs font-black text-gray-400 uppercase mb-1">Factura # <span class="text-red-500">*</span></label>
-             <input type="text" name="numero_factura_proveedor" required class="w-full px-4 py-2 bg-gray-50 border rounded-lg focus:border-orange outline-none font-bold text-sm" maxlength="10" placeholder="1002">
+             <input type="text" name="numero_factura_proveedor" required class="w-full px-4 py-2 bg-gray-50 border rounded-lg focus:border-orange outline-none font-bold text-sm" maxlength="12" placeholder="1002">
           </div>
           <div>
             <label class="block text-xs font-black text-gray-400 uppercase mb-1">Fecha de Compra <span class="text-red-500">*</span></label>
@@ -180,7 +181,7 @@
               </div>
               <div>
                 <label for="edit_factura" class="block text-xs font-black text-gray-500 uppercase mb-1">Factura #</label>
-                <input type="text" id="edit_factura" required maxlength="10" class="w-full px-4 py-2 bg-gray-50 border rounded-lg focus:border-orange outline-none font-bold">
+                <input type="text" id="edit_factura" required maxlength="12" class="w-full px-4 py-2 bg-gray-50 border rounded-lg focus:border-orange outline-none font-bold">
               </div>
               <div>
                 <label for="edit_fecha" class="block text-xs font-black text-gray-500 uppercase mb-1">Fecha de Compra</label>
