@@ -83,12 +83,18 @@
     }
 
     $btnOpenModal.on('click', toggleModal);
-    $modalCompra.on('click', '[data-js-action="toggleModal"]', toggleModal);
-    $modalCompra.on('click', '[data-js-action="openProveedorModal"]', openProveedorModal);
-    $modalProveedor.on('click', '[data-js-action="closeProveedorModal"]', closeProveedorModal);
-    $modalCompra.on('click', '[data-js-action="openProductoModal"]', openProductoModal);
-    $modalProducto.on('click', '[data-js-action="closeProductoModal"]', closeProductoModal);
-    $modalDetalle.on('click', '[data-js-action="closeDetalleModal"]', closeDetalleModal);
+    // Cierre modal compra: overlay (fondo) y botón X
+    $modalCompra.on('click', '.fixed.inset-0.bg-navy-dark\\/60[data-js-action="toggleModal"], button[data-js-action="toggleModal"]', toggleModal);
+    // También soportar delegación por si se re-renderiza
+    $(document).on('click', '[data-js-action="toggleModal"]', function (e) {
+      if ($(e.target).closest('#modalCompra').length) toggleModal();
+    });
+
+    $(document).on('click', '[data-js-action="openProveedorModal"]', openProveedorModal);
+    $(document).on('click', '[data-js-action="closeProveedorModal"]', closeProveedorModal);
+    $(document).on('click', '[data-js-action="openProductoModal"]', openProductoModal);
+    $(document).on('click', '[data-js-action="closeProductoModal"]', closeProductoModal);
+    $(document).on('click', '[data-js-action="closeDetalleModal"]', closeDetalleModal);
 
     // Registro rápido de producto desde modal de compra
     $('#formProductoCompra').on('submit', function (e) {
